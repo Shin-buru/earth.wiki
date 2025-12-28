@@ -217,29 +217,7 @@ flowchart TD
     style I fill:#e1ffe1
 ```
 
-## 別パターン：左右配置版
 
-```mermaid
-graph LR
-    A[ワークフロー WF] --> B[統合マスタ<br/>・一元管理<br/>・自動採番<br/>・正データ保持]
-    
-    B -->|API連携| C[対向システムA<br/>自動連携]
-    B -->|BPMN| D[BPMS<br/>タスク管理]
-    
-    D -->|手動転記| E[対向システムB]
-    D -->|手動転記| F[対向システムC]
-    
-    E & F --> G[担当者確認]
-    G --> H[完了]
-    
-    B & C & E & F -.->|定期監視| I[差分監視<br/>修正プロセス]
-    I -.-> D
-
-    style A fill:#e1f5ff
-    style B fill:#fff4e1
-    style D fill:#ffe1f5
-    style I fill:#e1ffe1
-```
 
 ## 詳細フロー版
 ```mermaid
